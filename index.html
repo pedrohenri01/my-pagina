@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundo Animal — Saúde Preventiva, Vacinação e Treinamento Positivo</title>
+  <meta name="description" content="Mundo Animal: portal educativo para tutores com guia de vacinação, ficha completa do animal, treinamentos positivos sem punição, dicas diárias e chat de ajuda." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Aviso obrigatório de caráter educativo -->
+  <div class="top-disclaimer" role="note" aria-label="Aviso de saúde veterinária">
+    <div class="container top-disclaimer__inner">
+      <span><strong>Aviso importante:</strong> Conteúdo educativo. Não substitui consulta com médico-veterinário. Em emergências, procure atendimento presencial imediato.</span>
+      <button type="button" class="link-btn" data-open-modal="legal-notice">Ler orientações</button>
+    </div>
+  </div>
+
+  <!-- Cabeçalho e Navegação Principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" data-nav="inicio" aria-label="Ir para o início">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <rect width="36" height="36" rx="10" fill="#1FA8B8"/>
+            <path d="M18 27.5c-4.5-3.2-7.5-5.9-7.5-9.2a4.3 4.3 0 0 1 7.5-2.8 4.3 4.3 0 0 1 7.5 2.8c0 3.3-3 6-7.5 9.2Z" fill="#FFF"/>
+            <circle cx="11.2" cy="11.5" r="2.1" fill="#FFE082"/>
+            <circle cx="15.5" cy="9.2" r="2.1" fill="#FFE082"/>
+            <circle cx="20.5" cy="9.2" r="2.1" fill="#FFE082"/>
+            <circle cx="24.8" cy="11.5" r="2.1" fill="#FFE082"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="brand-name-header">Mundo Animal</strong>
+          <small>Saúde preventiva, vacinas e bem-estar</small>
+        </span>
+      </a>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="#inicio" class="nav-link is-active" data-nav="inicio">Início</a>
+        <a href="#vacinacao" class="nav-link" data-nav="vacinacao">Vacinação</a>
+        <a href="#treinamentos" class="nav-link" data-nav="treinamentos">Treinamentos</a>
+        <a href="#dicas-diarias" class="nav-link" data-nav="dicas-diarias">Dicas Diárias <span class="nav-badge">Hoje</span></a>
+        <a href="#ajuda" class="nav-link" data-nav="ajuda">Ajuda</a>
+        <a href="#meus-pets" class="nav-cta" data-nav="meus-pets" id="nav-tutor-btn">Área do Tutor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <!-- ==================== SEÇÃO: INÍCIO ==================== -->
+    <section id="view-inicio" class="view is-active" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="pill-tag">Para cães, gatos, aves, roedores e exóticos</span>
+            <h1 id="hero-title">Cuide da saúde e do comportamento do seu pet com clareza e carinho</h1>
+            <p class="hero-lead">
+              Organize a ficha e as vacinas do seu animal, aprenda adestramento positivo sem punição física, acompanhe uma dica nova todos os dias e tire dúvidas no nosso chat de apoio.
+            </p>
+            <div class="hero-actions">
+              <a href="#meus-pets" class="btn btn-accent btn-lg" data-nav="meus-pets">Cadastrar meu Pet</a>
+              <a href="#dicas-diarias" class="btn btn-outline btn-lg" data-nav="dicas-diarias">Ver Dica de Hoje</a>
+            </div>
+            <p class="hero-note">
+              <span class="dot-ok" aria-hidden="true"></span>
+              Conteúdo educativo verificado • Treinamento 100% positivo e sem punição física
+            </p>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card__header">
+              <span class="badge badge-teal">Dica do Dia</span>
+              <span id="home-tip-date" class="muted-text">Hoje</span>
+            </div>
+            <h2 id="home-tip-title" class="hero-card__title">Carregando dica de hoje...</h2>
+            <p id="home-tip-summary" class="hero-card__desc"></p>
+            <div class="hero-card__meta">
+              <span id="home-tip-species" class="chip"></span>
+              <span id="home-tip-level" class="chip chip-soft"></span>
+            </div>
+            <a href="#dicas-diarias" class="btn btn-primary btn-block" data-nav="dicas-diarias">Abrir aba de Dicas Diárias</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Atalhos Rápidos -->
+      <div class="container section-block">
+        <div class="section-heading">
+          <h2>O que você precisa fazer hoje?</h2>
+          <p>Escolha um caminho simples para começar.</p>
+        </div>
+
+        <div class="quick-grid">
+          <a href="#vacinacao" class="feature-card" data-nav="vacinacao">
+            <div class="feature-icon icon-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>Guia de Vacinação</h3>
+            <p>Entenda para que servem as vacinas por espécie e quais cuidados tomar antes e depois.</p>
+            <span class="feature-link">Explorar guia →</span>
+          </a>
+
+          <a href="#meus-pets" class="feature-card" data-nav="meus-pets">
+            <div class="feature-icon icon-coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="13" y2="17"/>
+              </svg>
+            </div>
+            <h3>Ficha e Vacinas do Pet</h3>
+            <p>Cadastre tutores e animais, calcule a idade pela data de nascimento e registre doses.</p>
+            <span class="feature-link">Acessar área do tutor →</span>
+          </a>
+
+          <a href="#treinamentos" class="feature-card" data-nav="treinamentos">
+            <div class="feature-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="5"/>
+                <path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/>
+              </svg>
+            </div>
+            <h3>Treinamento Positivo</h3>
+            <p>Guias passo a passo com reforço positivo e respeito ao ritmo de cada animal.</p>
+            <span class="feature-link">Ver treinamentos →</span>
+          </a>
+
+          <a href="#ajuda" class="feature-card" data-nav="ajuda">
+            <div class="feature-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>Central e Chat de Ajuda</h3>
+            <p>Respostas rápidas automáticas e encaminhamento humano para dúvidas de rotina.</p>
+            <span class="feature-link">Pedir ajuda →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Compromisso com Segurança e LGPD -->
+      <div class="container section-block">
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>Revisão Profissional</strong>
+            <p>Todo conteúdo médico ou de comportamento deve ser validado por veterinário ou adestrador habilitado antes de uso real.</p>
+          </div>
+          <div class="trust-item">
+            <strong>Treino sem Punição</strong>
+            <p>Proibição total de força física, sustos ou ferramentas aversivas. Foco em bem-estar e reforço positivo.</p>
+          </div>
+          <div class="trust-item">
+            <strong>Dados Protegidos (LGPD)</strong>
+            <p>Coleta mínima de dados, consentimento claro e opção para o tutor exportar ou apagar sua ficha a qualquer momento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: VACINAÇÃO ==================== -->
+    <section id="view-vacinacao" class="view" aria-labelledby="vac-title">
+      <div class="container page-header">
+        <span class="pill-tag">Educação em Saúde Preventiva</span>
+        <h1 id="vac-title">Guia de Vacinação por Espécie</h1>
+        <p class="page-subtitle">
+          Entenda o papel da vacinação preventiva. <strong>Importante:</strong> não existe calendário único definitivo — a escolha das vacinas, idades e reforços varia conforme espécie, região, estilo de vida e avaliação do médico-veterinário.
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="alert-box alert-warning">
+          <strong>Atenção veterinária obrigatória:</strong> Nunca aplique vacinas por conta própria. Apenas um médico-veterinário (com CRMV ativo) pode avaliar se o animal está saudável para receber uma dose e definir o protocolo ideal.
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar guia de vacinação por espécie" id="vaccine-species-tabs">
+          <button type="button" class="filter-btn is-active" data-vac-species="cao">Cães</button>
+          <button type="button" class="filter-btn" data-vac-species="gato">Gatos</button>
+          <button type="button" class="filter-btn" data-vac-species="ave">Aves</button>
+          <button type="button" class="filter-btn" data-vac-species="exotico">Roedores e Exóticos</button>
+        </div>
+
+        <div id="vaccine-content" class="vaccine-layout"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: TREINAMENTOS ==================== -->
+    <section id="view-treinamentos" class="view" aria-labelledby="train-title">
+      <div class="container page-header">
+        <span class="pill-tag">Adestramento Baseado em Ciência e Bem-Estar</span>
+        <h1 id="train-title">Treinamentos Positivos</h1>
+        <p class="page-subtitle">
+          Guias práticos sem gritos, medo ou punição física. Aprenda com sessões curtas, recompensas adequadas e respeito aos sinais de conforto do animal.
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="controls-row">
+          <div class="filter-group">
+            <label for="train-species-filter">Espécie:</label>
+            <select id="train-species-filter" class="form-control">
+              <option value="todas">Todas as espécies</option>
+              <option value="Cães">Cães</option>
+              <option value="Gatos">Gatos</option>
+              <option value="Aves">Aves</option>
+              <option value="Roedores e Exóticos">Roedores e Exóticos</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="train-level-filter">Nível:</label>
+            <select id="train-level-filter" class="form-control">
+              <option value="todos">Todos os níveis</option>
+              <option value="Iniciante">Iniciante / Filhote</option>
+              <option value="Intermediário">Intermediário</option>
+              <option value="Avançado">Avançado</option>
+            </select>
+          </div>
+          <div class="filter-group grow">
+            <label for="train-search">Buscar tema:</label>
+            <input type="search" id="train-search" class="form-control" placeholder="Ex.: guia, caixa, petisco, socialização..." />
+          </div>
+        </div>
+
+        <div id="training-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: DICAS DIÁRIAS ==================== -->
+    <section id="view-dicas-diarias" class="view" aria-labelledby="tips-title">
+      <div class="container page-header header-with-action">
+        <div>
+          <span class="pill-tag">Conteúdo Renovado Diariamente</span>
+          <h1 id="tips-title">Dicas Diárias de Treinamento</h1>
+          <p class="page-subtitle">
+            Uma ideia curta e segura por dia para aplicar na rotina com o seu animal, organizada por espécie e nível.
+          </p>
+        </div>
+        <button type="button" class="btn btn-outline" id="toggle-creator-panel-btn">
+          Painel do Criador (Rascunhos e Revisão)
+        </button>
+      </div>
+
+      <div class="container">
+        <!-- Painel do Criador: garante fluxo com revisão humana obrigatória -->
+        <div id="creator-panel" class="creator-panel is-hidden" aria-label="Painel do criador para dicas diárias">
+          <div class="creator-panel__head">
+            <div>
+              <h2>Gestão de Dicas Diárias e Revisão Humana</h2>
+              <p>Qualquer sugestão gerada ou criada aqui entra primeiro como <strong>Rascunho (Aguardando Revisão Humana)</strong>. Nada vai para o público sem aprovação.</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-accent" id="generate-draft-btn">Gerar ideia automática (como rascunho)</button>
+          </div>
+
+          <div class="creator-grid">
+            <form id="creator-tip-form" class="card-panel">
+              <h3>Nova Dica ou Agendamento</h3>
+              <div class="form-row">
+                <label for="draft-title">Título da dica *</label>
+                <input type="text" id="draft-title" class="form-control" required placeholder="Ex.: Treino de foco antes de abrir a porta" />
+              </div>
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="draft-species">Espécie *</label>
+                  <select id="draft-species" class="form-control">
+                    <option value="Cães">Cães</option>
+                    <option value="Gatos">Gatos</option>
+                    <option value="Aves">Aves</option>
+                    <option value="Roedores e Exóticos">Roedores e Exóticos</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="draft-level">Nível *</label>
+                  <select id="draft-level" class="form-control">
+                    <option value="Iniciante">Iniciante</option>
+                    <option value="Intermediário">Intermediário</option>
+                    <option value="Avançado">Avançado</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="draft-date">Data programada (opcional)</label>
+                <input type="date" id="draft-date" class="form-control" />
+              </div>
+              <div class="form-row">
+                <label for="draft-content">Passo a passo seguro (sem punição física) *</label>
+                <textarea id="draft-content" rows="4" class="form-control" required placeholder="Explique em 2 ou 3 passos simples usando recompensa e calma."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Salvar como Rascunho para Revisão</button>
+            </form>
+
+            <div class="card-panel">
+              <h3>Fila de Rascunhos (Revisão Obrigatória)</h3>
+              <p class="muted-text">Revise os métodos antes de clicar em "Aprovar e Publicar".</p>
+              <div id="drafts-list" class="drafts-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destaque da Dica de Hoje -->
+        <div id="daily-featured-box" class="daily-featured"></div>
+
+        <!-- Filtros de Dicas -->
+        <div class="controls-row">
+          <div class="filter-group">
+            <label for="tips-species-filter">Filtrar espécie:</label>
+            <select id="tips-species-filter" class="form-control">
+              <option value="todas">Todas as espécies</option>
+              <option value="Cães">Cães</option>
+              <option value="Gatos">Gatos</option>
+              <option value="Aves">Aves</option>
+              <option value="Roedores e Exóticos">Roedores e Exóticos</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="tips-level-filter">Filtrar nível:</label>
+            <select id="tips-level-filter" class="form-control">
+              <option value="todos">Todos os níveis</option>
+              <option value="Iniciante">Iniciante</option>
+              <option value="Intermediário">Intermediário</option>
+              <option value="Avançado">Avançado</option>
+            </select>
+          </div>
+        </div>
+
+        <h2 class="sub-section-title">Biblioteca e Arquivo de Dicas</h2>
+        <div id="tips-archive-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: ÁREA DO TUTOR & MEUS PETS ==================== -->
+    <section id="view-meus-pets" class="view" aria-labelledby="tutor-title">
+      <div class="container page-header">
+        <span class="pill-tag">Área Exclusiva e Privada do Tutor</span>
+        <h1 id="tutor-title">Cadastro de Tutores e Ficha dos Animais</h1>
+        <p class="page-subtitle">
+          Mantenha a ficha completa de cada pet, com cálculo automático de idade pela data de nascimento e registro organizado de vacinas.
+        </p>
+      </div>
+
+      <div class="container">
+        <!-- Tela de Login / Cadastro do Tutor -->
+        <div id="tutor-auth-container" class="auth-layout">
+          <div class="card-panel">
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab is-active" data-auth-tab="login">Entrar na conta</button>
+              <button type="button" class="auth-tab" data-auth-tab="register">Criar cadastro de tutor</button>
+            </div>
+
+            <!-- Form Login -->
+            <form id="tutor-login-form" class="auth-form">
+              <div class="form-row">
+                <label for="login-email">E-mail cadastrado</label>
+                <input type="email" id="login-email" class="form-control" required placeholder="seu@email.com" />
+              </div>
+              <div class="form-row">
+                <label for="login-password">Senha</label>
+                <input type="password" id="login-password" class="form-control" required placeholder="Digite sua senha" />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Entrar na Área do Tutor</button>
+              <div class="demo-login-box">
+                <p>Quer testar sem preencher agora?</p>
+                <button type="button" class="btn btn-sm btn-outline" id="load-demo-account-btn">Entrar com Conta de Exemplo (Fictícia)</button>
+              </div>
+            </form>
+
+            <!-- Form Cadastro -->
+            <form id="tutor-register-form" class="auth-form is-hidden">
+              <div class="form-row">
+                <label for="reg-name">Seu nome completo *</label>
+                <input type="text" id="reg-name" class="form-control" required placeholder="Como deseja ser chamado(a)" />
+              </div>
+              <div class="form-row">
+                <label for="reg-email">E-mail *</label>
+                <input type="email" id="reg-email" class="form-control" required placeholder="seu@email.com" />
+              </div>
+              <div class="form-row">
+                <label for="reg-city">Cidade / Região (opcional)</label>
+                <input type="text" id="reg-city" class="form-control" placeholder="Ex.: Campinas / SP" />
+              </div>
+              <div class="form-row">
+                <label for="reg-password">Crie uma senha (mín. 6 caracteres) *</label>
+                <input type="password" id="reg-password" class="form-control" minlength="6" required placeholder="Mínimo 6 caracteres" />
+              </div>
+              <div class="form-check">
+                <input type="checkbox" id="reg-lgpd" required />
+                <label for="reg-lgpd">
+                  Li e concordo com a <button type="button" class="link-btn" data-open-modal="privacy">Política de Privacidade (LGPD)</button> e autorizo o armazenamento dos dados da minha conta e dos meus animais neste navegador.
+                </label>
+              </div>
+              <button type="submit" class="btn btn-accent btn-block">Criar minha conta</button>
+            </form>
+          </div>
+
+          <div class="card-panel info-side">
+            <h3>Como seus dados são tratados</h3>
+            <ul class="clean-list">
+              <li><strong>Privacidade local:</strong> nesta versão pronta para abrir direto no navegador, suas informações ficam salvas apenas no armazenamento local (<code>localStorage</code>) do seu aparelho.</li>
+              <li><strong>Controle total (LGPD):</strong> você pode exportar seus dados em arquivo ou excluir sua conta e todas as fichas quando quiser.</li>
+              <li><strong>Em servidor na internet:</strong> ao publicar com banco de dados ou WordPress, utilize HTTPS (cadeado) e plugin de área restrita para manter fichas privadas.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Painel Logado do Tutor -->
+        <div id="tutor-dashboard" class="is-hidden">
+          <div class="dashboard-bar">
+            <div>
+              <h2 id="tutor-welcome">Olá, Tutor!</h2>
+              <p id="tutor-meta" class="muted-text"></p>
+            </div>
+            <div class="dashboard-actions">
+              <button type="button" class="btn btn-accent" id="open-pet-modal-btn">+ Cadastrar Novo Animal</button>
+              <button type="button" class="btn btn-outline btn-sm" id="export-data-btn">Exportar Dados (LGPD)</button>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="delete-account-btn">Excluir Conta</button>
+              <button type="button" class="btn btn-outline btn-sm" id="logout-btn">Sair</button>
+            </div>
+          </div>
+
+          <div id="vaccine-alerts-banner" class="alert-box alert-info is-hidden"></div>
+
+          <div id="pets-list-container" class="pets-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: AJUDA E FAQ ==================== -->
+    <section id="view-ajuda" class="view" aria-labelledby="help-title">
+      <div class="container page-header">
+        <span class="pill-tag">Suporte ao Tutor</span>
+        <h1 id="help-title">Central de Ajuda e Orientação</h1>
+        <p class="page-subtitle">
+          Tire dúvidas frequentes sobre como usar o site ou envie uma mensagem diretamente pelo chat.
+        </p>
+      </div>
+
+      <div class="container help-grid">
+        <div class="card-panel">
+          <h2>Perguntas Frequentes (FAQ)</h2>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+
+        <div class="card-panel">
+          <h2>Enviar Mensagem para Atendimento</h2>
+          <p class="muted-text">Prefere mandar uma dúvida por escrito ou abrir o atendimento no WhatsApp? Use as opções abaixo.</p>
+          <form id="contact-help-form">
+            <div class="form-row">
+              <label for="help-name">Seu nome *</label>
+              <input type="text" id="help-name" class="form-control" required placeholder="Seu nome" />
+            </div>
+            <div class="form-row">
+              <label for="help-pet-species">Espécie do animal</label>
+              <select id="help-pet-species" class="form-control">
+                <option value="Cão">Cão</option>
+                <option value="Gato">Gato</option>
+                <option value="Ave">Ave</option>
+                <option value="Roedor ou Exótico">Roedor ou Exótico</option>
+                <option value="Outro / Dúvida geral">Outro / Dúvida geral</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="help-message">Sua dúvida *</label>
+              <textarea id="help-message" rows="4" class="form-control" required placeholder="Descreva sua dúvida. Não envie dados sensíveis desnecessários."></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Registrar Mensagem</button>
+              <button type="button" class="btn btn-accent" id="help-whatsapp-btn">Abrir no WhatsApp</button>
+            </div>
+          </form>
+
+          <div id="saved-messages-box" class="saved-messages is-hidden">
+            <h3>Mensagens enviadas neste navegador</h3>
+            <div id="saved-messages-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong id="brand-name-footer">Mundo Animal</strong>
+        <p class="muted-text">Plataforma educativa para saúde preventiva, gestão da ficha do animal e treinamento positivo sem punição.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul class="footer-links">
+          <li><a href="#inicio" data-nav="inicio">Início</a></li>
+          <li><a href="#vacinacao" data-nav="vacinacao">Vacinação</a></li>
+          <li><a href="#treinamentos" data-nav="treinamentos">Treinamentos</a></li>
+          <li><a href="#dicas-diarias" data-nav="dicas-diarias">Dicas Diárias</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Segurança e LGPD</h4>
+        <ul class="footer-links">
+          <li><button type="button" class="link-btn" data-open-modal="privacy">Política de Privacidade (LGPD)</button></li>
+          <li><button type="button" class="link-btn" data-open-modal="legal-notice">Termos e Aviso Veterinário</button></li>
+          <li><button type="button" class="link-btn" id="open-chat-from-footer">Abrir Chat de Ajuda</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Conteúdo informativo — consulte sempre um médico-veterinário (CRMV) e adestrador qualificado.</span>
+    </div>
+  </footer>
+
+  <!-- Botão e Janela Flutuante de Chat -->
+  <div class="chat-widget" id="chat-widget">
+    <button type="button" class="chat-launcher" id="chat-toggle-btn" aria-expanded="false" aria-controls="chat-window">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>Chat de Ajuda</span>
+    </button>
+
+    <div class="chat-window is-hidden" id="chat-window" role="dialog" aria-label="Chat de Ajuda">
+      <div class="chat-header">
+        <div>
+          <strong>Chat de Ajuda</strong>
+          <small>Orientação rápida • Não substitui consulta veterinária</small>
+        </div>
+        <button type="button" class="chat-close" id="chat-close-btn" aria-label="Fechar chat">✕</button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-quick-replies" id="chat-quick-replies">
+          <button type="button" class="quick-reply-btn" data-chat-topic="vacinas">Vacinas</button>
+          <button type="button" class="quick-reply-btn" data-chat-topic="cadastro">Cadastrar Pet</button>
+          <button type="button" class="quick-reply-btn" data-chat-topic="treino">Treinamento</button>
+          <button type="button" class="quick-reply-btn" data-chat-topic="emergencia">Emergência</button>
+          <button type="button" class="quick-reply-btn" data-chat-topic="humano">Falar com Humano</button>
+        </div>
+      </div>
+      <form class="chat-input-bar" id="chat-form">
+        <input type="text" id="chat-input" class="form-control" placeholder="Escreva sua dúvida..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Banner de Cookies / Armazenamento LGPD -->
+  <div class="cookie-banner is-hidden" id="cookie-banner" role="region" aria-label="Preferências de privacidade">
+    <div class="container cookie-inner">
+      <p>
+        Utilizamos armazenamento local do navegador para manter seu cadastro de tutor, fichas dos animais e histórico de mensagens funcionando com privacidade (LGPD).
+      </p>
+      <div class="cookie-actions">
+        <button type="button" class="link-btn" data-open-modal="privacy">Saber mais</button>
+        <button type="button" class="btn btn-primary btn-sm" id="accept-cookies-btn">Entendi e aceitar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Universal (Pet, Vacina, Treino, Legal) -->
+  <div class="modal-backdrop is-hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-title">Título</h2>
+        <button type="button" class="chat-close" id="modal-close-btn" aria-label="Fechar janela">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/chat.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
